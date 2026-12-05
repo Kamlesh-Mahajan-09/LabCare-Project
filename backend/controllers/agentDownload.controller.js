@@ -22,22 +22,18 @@ function getAgentSize() {
   }
 }
 
-function getServerLanUrl(req) {
+function getServerBaseUrl(req) {
+  if (process.env.PUBLIC_BASE_URL) {
+    return process.env.PUBLIC_BASE_URL.replace(/\/+$/, '');
+  }
+
   const hostHeader = req.get('host');
   if (hostHeader && !hostHeader.startsWith('localhost') && !hostHeader.startsWith('127.0.0.1')) {
     const proto = req.headers['x-forwarded-proto'] || req.protocol;
     return `${proto}://${hostHeader}`;
   }
 
-  const interfaces = os.networkInterfaces();
-  for (const name of Object.keys(interfaces)) {
-    for (const iface of interfaces[name]) {
-      if (iface.family === 'IPv4' && !iface.internal) {
-        return `http://${iface.address}:${config.port}`;
-      }
-    }
-  }
-  return `http://127.0.0.1:${config.port}`;
+  return 'https://labcare-project.onrender.com';
 }
 
 // GET /api/agent-download
@@ -56,14 +52,14 @@ function download(req, res) {
     // 1. Add compiled Windows agent executable
     zip.addLocalFile(AGENT_PATH, folderName);
 
-    // 2. Add config.json with detected server URL
-    const serverUrl = getServerLanUrl(req);
+    // 2. Add config.json with Render server URL and placeholder token
+    const serverUrl = getServerBaseUrl(req);
     const defaultConfig = {
-      pcId: 'LAB-PC-01',
+      pcId: 'LAB-PC-03',
       serverUrl: serverUrl,
       primaryServerUrl: serverUrl,
       backupServerUrl: '',
-      agentToken: 'PASTE_YOUR_AGENT_TOKEN_HERE',
+      agentToken: 'Paste_your_agent_token',
       requestTimeoutMs: 8000,
       logFile: 'logs/agent.log',
       stateDir: 'state'
