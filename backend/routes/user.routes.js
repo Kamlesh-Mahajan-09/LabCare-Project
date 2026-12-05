@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const c = require('../controllers/user.controller');
+const { requireAuth, requireRole } = require('../middleware/auth');
+router.use(requireAuth, requireRole('SUPER_ADMIN'));
+router.get('/', c.list);
+router.post('/', c.create);
+router.patch('/:id', c.update);
+router.patch('/:id/status', c.setStatus);
+router.patch('/:id/reset-password', c.resetPassword);
+module.exports = router;

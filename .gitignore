@@ -1,0 +1,6 @@
+node_modules/
+.env
+logs/
+*.db-wal
+*.db-shm
+agent/build/

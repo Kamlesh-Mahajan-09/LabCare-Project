@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const c = require('../controllers/report.controller');
+const { requireAuth } = require('../middleware/auth');
+router.get('/summary', requireAuth, c.summary);
+router.get('/health', requireAuth, c.health);
+router.get('/faults', requireAuth, c.faultsReport);
+router.get('/maintenance', requireAuth, c.maintenanceReport);
+router.get('/export', requireAuth, c.exportData);
+module.exports = router;

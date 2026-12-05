@@ -1,0 +1,24 @@
+/* ============================================================
+   LabCare - Login page styles
+   ============================================================ */
+.login-body {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #eef3fb 0%, #f6f8fb 60%, #eaf0f8 100%);
+  padding: 1.5rem;
+}
+.login-card {
+  width: 100%; max-width: 380px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(16,24,40,.08);
+  padding: 1.6rem;
+}
+.login-head { text-align: center; margin-bottom: 1.2rem; }
+.login-head .brand-mark { margin: 0 auto .5rem; }
+.login-head h1 { font-size: 22px; margin: 0; }
+.login-head p { color: var(--muted); margin: .15rem 0 0; font-size: 13px; }
+#loginForm { display: flex; flex-direction: column; gap: .35rem; }
+#loginForm label { font-size: 12px; color: var(--muted); margin-top: .4rem; }
+#loginForm input { width: 100%; }
+#loginForm .btn { margin-top: 1rem; }
+.login-card .small { margin-top: 1rem; text-align: center; display: block; }

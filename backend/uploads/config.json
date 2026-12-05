@@ -1,0 +1,10 @@
+{
+  "pcId": "LAB-PC-01",
+  "serverUrl": "http://127.0.0.1:8080",
+  "primaryServerUrl": "http://127.0.0.1:8080",
+  "backupServerUrl": "",
+  "agentToken": "PASTE_YOUR_NEW_TOKEN_HERE",
+  "requestTimeoutMs": 8000,
+  "logFile": "logs/agent.log",
+  "stateDir": "state"
+}

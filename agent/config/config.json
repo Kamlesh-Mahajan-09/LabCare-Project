@@ -1,0 +1,9 @@
+{
+  "pcId": "ENTER_CUSTOM_PC_NAME",
+  "primaryServerUrl": "http://127.0.0.1:8080",
+  "backupServerUrl": "",
+  "agentToken": "ENTER_YOUR_DYNAMIC_DASHBOARD_TOKEN",
+  "requestTimeoutMs": 8000,
+  "logFile": "logs/agent.log",
+  "stateDir": "state"
+}

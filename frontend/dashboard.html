@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabCare - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar navigation -->
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="brand-mark mark">LC</span>
+        <div>
+          <strong>LabCare</strong>
+          <div class="small" style="color:#98a2b3">Monitoring Console</div>
+        </div>
+      </div>
+      <nav id="nav">
+        <button class="nav-link active" data-view="dashboard">Dashboard</button>
+        <button class="nav-link" data-view="computers">Computers</button>
+        <button class="nav-link" data-view="software">Software Health</button>
+        <button class="nav-link" data-view="hardware">Hardware Health</button>
+        <button class="nav-link" data-view="network">Network</button>
+        <button class="nav-link" data-view="faults">Faults</button>
+        <button class="nav-link" data-view="maintenance">Maintenance</button>
+        <button class="nav-link" data-view="inspections">Physical Inspection</button>
+        <button class="nav-link" data-view="healthlogs">Health Logs</button>
+        <button class="nav-link" data-view="reports">Reports</button>
+        <button class="nav-link" data-view="users" data-role="SUPER_ADMIN">Users</button>
+        <button class="nav-link" data-view="settings" data-role="SUPER_ADMIN">Settings</button>
+      </nav>
+      <div class="side-foot">
+        <div id="sideUser" class="small">—</div>
+        <button class="btn btn-sm" style="margin-top:.4rem" onclick="LabCareAuth.logout()">Sign out</button>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <div>
+      <div class="topbar">
+        <div class="who" id="pageTitle">Dashboard</div>
+        <div class="right">
+          <span class="server-strip" id="serverStrip"></span>
+          <a class="download-btn" id="agentDownloadBtn" href="/api/agent-download" download="LabCareAgent.exe"
+             title="Download the LabCare Agent for Windows lab computers">Download Agent</a>
+          <button class="btn btn-sm notif-btn" id="notifBtn">
+            Notifications <span class="badge-dot" id="notifDot" hidden>0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="view active" id="view-dashboard"></div>
+        <div class="view" id="view-computers"></div>
+        <div class="view" id="view-software"></div>
+        <div class="view" id="view-hardware"></div>
+        <div class="view" id="view-network"></div>
+        <div class="view" id="view-faults"></div>
+        <div class="view" id="view-maintenance"></div>
+        <div class="view" id="view-inspections"></div>
+        <div class="view" id="view-healthlogs"></div>
+        <div class="view" id="view-reports"></div>
+        <div class="view" id="view-users"></div>
+        <div class="view" id="view-settings"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications panel -->
+  <div class="notif-panel" id="notifPanel" hidden></div>
+
+  <!-- Detail modal -->
+  <div class="modal-back" id="modalBack" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Details</h3>
+        <button class="close-x" onclick="LabCareUI.closeModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // small modal helpers attached to LabCareUI
+    LabCareUI.openModal = function (title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalBack').hidden = false;
+    };
+    LabCareUI.closeModal = function () { document.getElementById('modalBack').hidden = true; };
+  </script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/computers.js"></script>
+  <script src="js/software.js"></script>
+  <script src="js/hardware.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/faults.js"></script>
+  <script src="js/maintenance.js"></script>
+  <script src="js/inspections.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/users.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/agent-download.js"></script>
+</body>
+</html>

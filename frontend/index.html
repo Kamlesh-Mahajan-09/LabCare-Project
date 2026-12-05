@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabCare - Smart Computer Laboratory Monitoring</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="landing-body">
+  <header class="landing-header">
+    <div class="brand">
+      <span class="brand-mark">LC</span>
+      <div>
+        <h1>LabCare</h1>
+        <p>Smart Computer Laboratory Monitoring, Fault Detection &amp; Maintenance System</p>
+      </div>
+    </div>
+    <a class="btn btn-primary" href="login.html">Administrator Login</a>
+  </header>
+
+  <main class="landing-main">
+    <section class="hero">
+      <h2>Centralized monitoring for real laboratory computers</h2>
+      <p>
+        The LabCare Windows Agent runs on each authorized lab PC and reports real
+        software, hardware and network data over the local LAN to this central server.
+        The dashboard shows only genuine readings &mdash; there is no demo or simulated data,
+        so on a fresh installation the total number of computers is <strong>0</strong>.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="login.html">Open Dashboard</a>
+        <span class="muted" id="serverStatus">Checking server&hellip;</span>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="card"><h3>Real-time Monitoring</h3><p>CPU, RAM, disk, uptime and process counts sampled directly from each Windows PC.</p></div>
+      <div class="card"><h3>Hardware &amp; Devices</h3><p>Keyboard, mouse, monitor and USB device recognition reported by Windows.</p></div>
+      <div class="card"><h3>Network Health</h3><p>Adapter presence, IP/MAC, link state, latency and internet reachability.</p></div>
+      <div class="card"><h3>Fault Detection</h3><p>Automatic, threshold-based faults with duplicate prevention and recovery tracking.</p></div>
+      <div class="card"><h3>Maintenance</h3><p>Maintenance records plus scheduled reminders (upcoming, due today, overdue).</p></div>
+      <div class="card"><h3>Reports &amp; Export</h3><p>Health, fault, network and inventory reports built from stored data, exportable to CSV and PDF.</p></div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <span>LabCare Central Server</span>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script>
+    // Show whether the central server is reachable (real check, no fake status).
+    LabCareAPI.ping()
+      .then(() => { document.getElementById('serverStatus').textContent = 'Server online'; })
+      .catch(() => { document.getElementById('serverStatus').textContent = 'Server unreachable'; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+/* ============================================================
+   LabCare - Dashboard-specific styles
+   ============================================================ */
+
+/* ---- Topbar user menu ---- */
+.topbar .right { display: flex; align-items: center; gap: .8rem; }
+.notif-btn { position: relative; }
+.notif-panel {
+  position: absolute; right: 0; top: 42px; width: 340px; max-height: 420px; overflow: auto;
+  background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 30px rgba(16,24,40,.15); z-index: 30;
+}
+.notif-panel[hidden] { display: none; }
+.notif-item { padding: .6rem .8rem; border-bottom: 1px solid var(--line); font-size: 13px; }
+.notif-item:last-child { border-bottom: 0; }
+.notif-item .t { font-weight: 600; }
+.notif-item .m { color: var(--muted); font-size: 12px; }
+.notif-head { display: flex; justify-content: space-between; padding: .6rem .8rem; border-bottom: 1px solid var(--line); font-weight: 600; }
+
+/* ---- Server status strip ---- */
+.server-strip { display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.server-strip b { color: var(--ink); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .3rem; }
+.dot.on { background: var(--green); }
+.dot.off { background: var(--red); }
+
+/* ---- Filters ---- */
+.filters { display: flex; gap: .6rem; flex-wrap: wrap; align-items: flex-end; }
+.filters .field { min-width: 150px; }
+
+/* ---- Detail modal ---- */
+.detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+.detail-block { border: 1px solid var(--line); border-radius: 8px; padding: .7rem; }
+.detail-block h4 { font-size: 13px; margin: 0 0 .4rem; color: #344054; }
+.detail-block .kv { grid-template-columns: 120px 1fr; font-size: 12.5px; }
+
+/* ---- Agent version ---- */
+.vtag { font-size: 11px; padding: .1rem .45rem; border-radius: 6px; }
+.vtag.ok { background: #e5f6ee; color: #0f7a4b; }
+.vtag.warn { background: #fff3dd; color: #946200; }
+
+/* ---- Schedule statuses ---- */
+.st-UPCOMING { color: var(--brand); font-weight: 600; }
+.st-DUE { color: var(--amber); font-weight: 600; }
+.st-OVERDUE { color: var(--red); font-weight: 600; }
+.st-COMPLETED { color: var(--green); font-weight: 600; }
+
+/* ---- Avatar initials (dynamic, from the logged-in user's real name) ---- */
+.avatar-sm {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--brand, #1f6feb); color: #fff; font-size: 11px; font-weight: 700;
+  vertical-align: middle; margin-right: .35rem;
+}
+
+/* ---- QR label ---- */
+.qr-box img { background: #fff; }
+
+/* ---- Agent download button (topbar) ---- */
+.download-btn {
+  display: inline-block; padding: .35rem .8rem; border-radius: 8px;
+  background: var(--brand); color: #fff; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--brand); cursor: pointer; white-space: nowrap;
+}
+.download-btn:hover { background: var(--brand-dark); text-decoration: none; }
+.download-btn.busy { opacity: .6; pointer-events: none; }
+.download-btn[hidden] { display: none; }

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LabCare - Physical Inspection</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="login-body">
+  <div class="login-card" style="max-width:560px">
+    <div class="login-head">
+      <span class="brand-mark">LC</span>
+      <h1>Physical Inspection</h1>
+      <p id="pcLabel">Loading computer…</p>
+    </div>
+
+    <div id="needLogin" hidden>
+      <div class="alert alert-warn">Please <a href="login.html">sign in</a> with your LabCare account.
+      A QR code only identifies the computer - it never grants access by itself.</div>
+    </div>
+
+    <form id="inspectForm" hidden autocomplete="off">
+      <div id="pendingBanner" class="alert alert-warn" hidden></div>
+
+      <label>Keyboard condition</label>
+      <select id="iKeyboard"><option>Working</option><option>Not Working</option><option>Needs Attention</option><option>Not Checked</option></select>
+
+      <label>Mouse condition</label>
+      <select id="iMouse"><option>Working</option><option>Not Working</option><option>Needs Attention</option><option>Not Checked</option></select>
+
+      <label>Monitor / display</label>
+      <select id="iMonitor"><option>Working</option><option>Not Working</option><option>Needs Attention</option><option>Not Checked</option></select>
+
+      <label>Network connectivity</label>
+      <select id="iNetwork"><option>Working</option><option>Not Working</option><option>Needs Attention</option><option>Not Checked</option></select>
+
+      <label>Power and cables</label>
+      <select id="iPower"><option>Working</option><option>Not Working</option><option>Needs Attention</option><option>Not Checked</option></select>
+
+      <label>Visible physical damage</label>
+      <select id="iDamage"><option>None</option><option>Not Working</option><option>Needs Attention</option><option>Not Checked</option></select>
+
+      <label>Other observations</label>
+      <input id="iOther" placeholder="Optional" />
+
+      <label>Notes</label>
+      <textarea id="iNotes" rows="2" placeholder="Optional remarks"></textarea>
+
+      <label>Inspection result</label>
+      <select id="iResult"><option>Pass</option><option>Issues Found</option><option>Needs Attention</option></select>
+
+      <div id="inspError" class="alert alert-error" hidden></div>
+      <div id="inspOk" class="alert" hidden></div>
+
+      <button class="btn btn-primary btn-block" type="submit" id="inspBtn">Submit Inspection</button>
+    </form>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/inspect.js"></script>
+</body>
+</html>

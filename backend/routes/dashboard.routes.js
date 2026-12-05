@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const c = require('../controllers/dashboard.controller');
+const { requireAuth } = require('../middleware/auth');
+router.get('/summary', requireAuth, c.summary);
+router.get('/status', requireAuth, c.status);
+router.get('/notifications', requireAuth, c.notifications);
+router.patch('/notifications/:id/read', requireAuth, c.markRead);
+router.patch('/notifications/read-all', requireAuth, c.markAllRead);
+module.exports = router;
