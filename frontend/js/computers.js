@@ -1,5 +1,5 @@
 // ============================================================
-// LabCare - Computers page (list, filters, register, detail, QR)
+// LabCare - Computers page (list, filters, register, detail, QR, delete)
 // ============================================================
 (function () {
   let cache = [];
@@ -7,11 +7,12 @@
   async function render() {
     const el = document.getElementById('view-computers');
     const user = LabCareAuth.user() || {};
+    const isSuperAdmin = user.role === 'SUPER_ADMIN';
     try {
       const d = await LabCareAPI.get('/api/computers');
       cache = d.computers;
       let html = `<div class="view-head"><h2>Computers</h2>
-        ${user.role === 'SUPER_ADMIN' ? '<button class="btn btn-primary" onclick="LabCareComputers.showRegister()">+ Add Computer</button>' : ''}
+        ${isSuperAdmin ? '<button class="btn btn-primary" onclick="LabCareComputers.showRegister()">+ Add Computer</button>' : ''}
       </div>
       <div class="panel"><div class="panel-body">
         <div class="filters">
@@ -35,13 +36,15 @@
 
       html += `<div class="panel"><div class="table-wrap"><table>
         <thead><tr><th>PC ID</th><th>Name</th><th>Lab</th><th>Room</th><th>IP</th><th>CPU</th><th>RAM</th><th>Disk</th>
-        <th>Internet</th><th>Keyboard</th><th>Mouse</th><th>Monitor</th><th>Network</th><th>Agent</th><th>Status</th><th>Health</th><th>Last Scan</th><th>QR</th></tr></thead>
+        <th>Internet</th><th>Keyboard</th><th>Mouse</th><th>Monitor</th><th>Network</th><th>Agent</th><th>Status</th><th>Health</th><th>Last Scan</th><th>QR</th>${isSuperAdmin ? '<th>Action</th>' : ''}</tr></thead>
         <tbody>${cache.map(rowHtml).join('')}</tbody></table></div></div>`;
       el.innerHTML = html;
     } catch (e) { el.innerHTML = `<div class="alert alert-error">${LabCareUI.esc(e.message)}</div>`; }
   }
 
   function rowHtml(c) {
+    const user = LabCareAuth.user() || {};
+    const isSuperAdmin = user.role === 'SUPER_ADMIN';
     const s = c.latest.software, h = c.latest.hardware, n = c.latest.network;
     const pct = v => v === null || v === undefined ? '—' : v.toFixed(1) + '%';
     return `<tr>
@@ -63,9 +66,21 @@
       <td>${LabCareUI.scoreBadge(c.health_score, c.health_status)}</td>
       <td>${LabCareUI.fmtTime(c.last_seen)}</td>
       <td><button class="btn btn-sm" onclick="LabCareComputers.showQr(${c.id}, '${LabCareUI.esc(c.pc_id)}')">QR</button></td>
+      ${isSuperAdmin ? `<td><button class="btn btn-sm" style="background:#dc2626;color:#fff;border-color:#dc2626" onclick="LabCareComputers.removeComputer(${c.id}, '${LabCareUI.esc(c.pc_id)}')">Delete</button></td>` : ''}
     </tr>`;
   }
   function versionTag(v) { return v === 'UP TO DATE' ? '<span class="vtag ok">UP TO DATE</span>' : '<span class="vtag warn">UPDATE REQUIRED</span>'; }
+
+  async function removeComputer(id, pcId) {
+    if (!confirm(`Delete ${pcId} and all its scan records permanently from the server?`)) return;
+    try {
+      await LabCareAPI.del('/api/computers/' + id);
+      if (window.LabCareDashboard) LabCareDashboard.refresh();
+      else render();
+    } catch (e) {
+      alert(e.message);
+    }
+  }
 
   function applyFilters() {
     const q = document.getElementById('fSearch').value.toLowerCase();
@@ -217,5 +232,5 @@
   }
   function val(id) { const e = document.getElementById(id); return e ? e.value.trim() : ''; }
 
-  window.LabCareComputers = { render, openDetail, showRegister, doRegister, applyFilters, showQr, printQr };
+  window.LabCareComputers = { render, openDetail, showRegister, doRegister, applyFilters, showQr, printQr, removeComputer };
 })();

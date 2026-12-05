@@ -1,5 +1,5 @@
 // ============================================================
-// LabCare - Computer controller (registration + listing + detail)
+// LabCare - Computer controller (registration + listing + detail + delete)
 // ============================================================
 const crypto = require('crypto');
 const { db } = require('../database/database');
@@ -23,7 +23,6 @@ function list(req, res) {
   sql += ' ORDER BY c.pc_id ASC';
   const rows = db.prepare(sql).all(...p);
 
-  // attach most recent scan snapshot for the table
   const lastHw = db.prepare('SELECT * FROM hardware_health WHERE computer_id = ? ORDER BY id DESC LIMIT 1');
   const lastNet = db.prepare('SELECT * FROM network_health WHERE computer_id = ? ORDER BY id DESC LIMIT 1');
   const lastSw = db.prepare('SELECT * FROM software_health WHERE computer_id = ? ORDER BY id DESC LIMIT 1');
@@ -63,7 +62,7 @@ function detail(req, res) {
   res.json({ ok: true, computer: c, latest, faults, scans, inspections });
 }
 
-// GET /api/computers/:id/history  (real time series for charts)
+// GET /api/computers/:id/history
 function history(req, res) {
   const hours = parseInt(req.query.hours || '24', 10);
   const rows = db.prepare(
@@ -73,7 +72,7 @@ function history(req, res) {
   res.json({ ok: true, hours, points: rows });
 }
 
-// POST /api/computers  (SUPER_ADMIN registers a real PC; returns a ONE-TIME agent token)
+// POST /api/computers
 function register(req, res) {
   const { pc_id, computer_name, building, floor, lab, room, location } = req.body || {};
   if (!validate.isNonEmptyString(pc_id)) return res.status(400).json({ ok: false, error: 'pc_id is required' });
@@ -89,7 +88,6 @@ function register(req, res) {
   ).run(pc_id, computer_name || null, building || null, floor || null, lab || null, room || null,
         location || null, req.user.id);
 
-  // Generate a strong per-PC agent token. Only the HASH is stored.
   const token = crypto.randomBytes(24).toString('hex');
   const latest = settings.get('latest_agent_version', '1.0.0');
   db.prepare(
@@ -102,12 +100,12 @@ function register(req, res) {
   res.status(201).json({
     ok: true,
     computer: { id: info.lastInsertRowid, pc_id },
-    agentToken: token,          // shown ONCE - copy into agent config.json
+    agentToken: token,
     note: 'Store this agentToken in the agent config.json on the PC. It will not be shown again.'
   });
 }
 
-// PATCH /api/computers/:id/deactivate  (SUPER_ADMIN)
+// PATCH /api/computers/:id/deactivate
 function deactivate(req, res) {
   const c = db.prepare('SELECT * FROM computers WHERE id = ?').get(req.params.id);
   if (!c) return res.status(404).json({ ok: false, error: 'Computer not found' });
@@ -118,4 +116,48 @@ function deactivate(req, res) {
   res.json({ ok: true });
 }
 
-module.exports = { list, detail, history, register, deactivate };
+// DELETE /api/computers/:id  (SUPER_ADMIN permanently removes a PC and its records)
+function remove(req, res) {
+  const c = db.prepare('SELECT * FROM computers WHERE id = ?').get(req.params.id);
+  if (!c) return res.status(404).json({ ok: false, error: 'Computer not found' });
+
+  const childTables = [
+    'agents',
+    'software_health',
+    'hardware_health',
+    'network_health',
+    'scan_reports',
+    'health_logs',
+    'faults',
+    'maintenance_records',
+    'maintenance_schedule',
+    'inspections'
+  ];
+
+  const tx = db.transaction(() => {
+    for (const table of childTables) {
+      try {
+        db.prepare(`DELETE FROM ${table} WHERE computer_id = ?`).run(c.id);
+      } catch (_) {
+        // Ignore if optional table does not exist
+      }
+    }
+    db.prepare('DELETE FROM computers WHERE id = ?').run(c.id);
+  });
+
+  tx();
+
+  audit.log({
+    userId: req.user.id,
+    username: req.user.username,
+    action: 'PC_DELETE',
+    targetType: 'computer',
+    targetId: c.pc_id,
+    relatedPc: c.pc_id,
+    result: 'SUCCESS'
+  });
+
+  res.json({ ok: true, deletedPcId: c.pc_id });
+}
+
+module.exports = { list, detail, history, register, deactivate, remove };

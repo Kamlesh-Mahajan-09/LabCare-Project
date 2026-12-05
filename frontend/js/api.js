@@ -4,8 +4,6 @@
 // beyond the dashboard session token.
 // ============================================================
 (function () {
-  // When served by the LabCare backend, the API is on the same origin.
-  // Change this only if the frontend is hosted separately from the backend.
   const API_BASE = window.LABCARE_API_BASE || '';
 
   function token() { return localStorage.getItem('labcare_token') || ''; }
@@ -30,7 +28,6 @@
 
     if (res.status === 401) {
       localStorage.removeItem('labcare_token');
-      // Only redirect if we are on a protected page.
       if (!/login\.html/.test(location.pathname) && location.pathname.indexOf('dashboard') !== -1) {
         location.href = 'login.html';
       }
@@ -44,10 +41,11 @@
 
   window.LabCareAPI = {
     request,
-    get:  (p)    => request('GET', p),
-    post: (p, b) => request('POST', p, b),
-    put:  (p, b) => request('PUT', p, b),
-    patch:(p, b) => request('PATCH', p, b),
+    get:   (p)    => request('GET', p),
+    post:  (p, b) => request('POST', p, b),
+    put:   (p, b) => request('PUT', p, b),
+    patch: (p, b) => request('PATCH', p, b),
+    del:   (p)    => request('DELETE', p),
 
     // Public
     ping: () => request('GET', '/api/ping'),

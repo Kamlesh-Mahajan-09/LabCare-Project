@@ -8,4 +8,5 @@ router.get('/:id', requireAuth, c.detail);
 router.get('/:id/history', requireAuth, c.history);
 router.post('/', requireAuth, requireRole('SUPER_ADMIN'), c.register);
 router.patch('/:id/deactivate', requireAuth, requireRole('SUPER_ADMIN'), c.deactivate);
+router.delete('/:id', requireAuth, requireRole('SUPER_ADMIN'), c.remove);
 module.exports = router;
