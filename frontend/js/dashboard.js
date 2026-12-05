@@ -41,7 +41,6 @@
     viewRenderers[view]();
   }
 
-  // Initials from a real name: "Kamlesh Mahajan" -> "KM"
   function initials(name) {
     if (!name) return '?';
     const parts = String(name).trim().split(/\s+/);
@@ -52,6 +51,8 @@
 
   async function renderDashboard() {
     const el = document.getElementById('view-dashboard');
+    const user = LabCareAuth.user() || {};
+    const isSuperAdmin = user.role === 'SUPER_ADMIN';
     try {
       const [s, st] = await Promise.all([LabCareAPI.summary(), LabCareAPI.status()]);
       paintServerStrip(st);
@@ -69,7 +70,6 @@
       if (s.empty) {
         html += `
           <div class="panel"><div class="empty-state">
-            
             <h3>No computers registered.</h3>
             <p>The dashboard shows only real data. Register a lab computer, then run the LabCare
                Agent on it - it appears here after its first scan report arrives.</p>
@@ -80,7 +80,7 @@
             <div class="panel-head"><h3>Registered computers</h3>
               <span class="muted small">Last scan received: ${LabCareUI.fmtTime(s.lastScan)}</span></div>
             <div class="table-wrap"><table>
-              <thead><tr><th>PC ID</th><th>Name</th><th>Lab</th><th>Room</th><th>Status</th><th>Health</th><th>Last Scan</th></tr></thead>
+              <thead><tr><th>PC ID</th><th>Name</th><th>Lab</th><th>Room</th><th>Status</th><th>Health</th><th>Last Scan</th>${isSuperAdmin ? '<th>Action</th>' : ''}</tr></thead>
               <tbody>${s.computers.map(c => `
                 <tr>
                   <td><a href="#" onclick="LabCareComputers.openDetail(${c.id});return false;">${LabCareUI.esc(c.pc_id)}</a></td>
@@ -90,6 +90,7 @@
                   <td>${LabCareUI.pill(c.status)}</td>
                   <td>${LabCareUI.scoreBadge(c.health_score, c.health_status)}</td>
                   <td>${LabCareUI.fmtTime(c.last_seen)}</td>
+                  ${isSuperAdmin ? `<td><button class="btn btn-sm" style="background:#dc2626;color:#fff;border-color:#dc2626" onclick="LabCareComputers.removeComputer(${c.id}, '${LabCareUI.esc(c.pc_id)}')">Delete</button></td>` : ''}
                 </tr>`).join('')}</tbody>
             </table></div>
           </div>`;
@@ -142,7 +143,6 @@
   }
   window.LabCareEmpty = emptyBlock;
 
-  // Notifications panel (loaded when opened or after actions - not polled)
   async function loadNotifications() {
     try {
       const d = await LabCareAPI.notifications();
@@ -171,7 +171,6 @@
     if (!LabCareAuth.requireLogin()) return;
     const user = LabCareAuth.user();
     if (user) {
-      // Real profile area: dynamic initials, real name (Part 22)
       const name = user.fullName || user.username;
       document.getElementById('sideUser').innerHTML =
         `<span class="avatar-sm">${LabCareUI.esc(initials(name))}</span> ${LabCareUI.esc(name)}`;
