@@ -4,3 +4,5 @@ logs/
 *.db-wal
 *.db-shm
 agent/build/
+
+*.db
